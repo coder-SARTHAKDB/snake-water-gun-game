@@ -1,8 +1,19 @@
 import random
 
 bot_choice= random.choice([1, 0, -1])
+with open("usernames.txt") as f:
+  usernames=f.read()
+  if(usernames == ""):
+    You = input("Enter your username:")
+    f=open("usernames.txt","w")
+    f.write(You)
+    f.close
 
-You = input("Enter your username:")
+
+  else:
+    print(f"Welcome back {usernames}")
+
+
 your_choice= input("enter your choice:")
 you_dict = {"snake":1 , "gun":0 , "water": -1}
 

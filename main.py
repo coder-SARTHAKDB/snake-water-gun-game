@@ -1,6 +1,7 @@
 import random
 
 bot_choice= random.choice([1, 0, -1])
+history = input("Want to change username type yes or no:")
 with open("usernames.txt") as f:
   usernames=f.read()
   if(usernames == ""):
@@ -11,9 +12,24 @@ with open("usernames.txt") as f:
 
 
   else:
-    print(f"Welcome back {usernames}")
+     while(history!="yes" and history!="no"):
+      print("Enter valid statement,yes or no")
+      history=input("you want to change username yes or no:")
 
+     if(history=="no"):
+      f=open("usernames.txt")
+      You=f.read()
+      f.close
 
+      print(f"Welcome back {usernames}")
+     elif(history=="yes"):
+         with open("usernames.txt","w") as f:
+          You = input("Enter your new username:")
+          f.write(You)
+
+      
+      
+           
 your_choice= input("enter your choice:")
 you_dict = {"snake":1 , "gun":0 , "water": -1}
 
